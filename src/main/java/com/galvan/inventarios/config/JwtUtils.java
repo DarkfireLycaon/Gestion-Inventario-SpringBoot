@@ -11,8 +11,11 @@ import java.util.Date;
 @Component
 public class JwtUtils {
 
-    private final String SECRET_STRING = "EstaEsUnaLlaveSuperSecretaYMuyLargaParaQueElAlgoritmoHS512FuncioneCorrectamente123456";
-    private final Key JWT_SECRET = Keys.hmacShaKeyFor(SECRET_STRING.getBytes());
+    private final Key JWT_SECRET;
+
+    public JwtUtils(@Value("${JWT_SECRET}") String secret) {
+        this.JWT_SECRET = Keys.hmacShaKeyFor(secret.getBytes());
+    }
     private final long JWT_EXPIRATION = 86400000;
 
     public String generarToken(String email) {
